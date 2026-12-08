@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kenya School Improvement Hub — MVP Demonstration</title>
+<style>
+:root{--navy:#123b50;--teal:#087e80;--mint:#e8f5f1;--gold:#f2b544;--ink:#20323a;--muted:#657781;--line:#dbe5e8;--bg:#f6f9fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px 20px}header .wrap{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:700;font-size:18px}.brand small{display:block;font-weight:400;font-size:12px;opacity:.8}
+nav a{color:#e9f4f5;text-decoration:none;margin-left:14px;font-size:14px}
+main{max-width:1000px;margin:24px auto;padding:0 16px}
+.hero{background:linear-gradient(120deg,#e1f2ef,#f8fbfc);border:1px solid var(--line);border-radius:18px;padding:24px}
+.kicker{color:var(--teal);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:1px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.12;margin:8px 0 10px;color:var(--navy)}
+h2{font-size:22px;color:var(--navy);margin:28px 0 12px}
+p{margin:6px 0;color:var(--muted)}
+.search{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+input,select{padding:12px;border:1px solid #b8cbd0;border-radius:10px;font:inherit;background:white;min-width:0}
+input{flex:1;min-width:180px}
+button{border:0;background:var(--teal);color:white;padding:12px 16px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:white;color:var(--teal);border:1px solid var(--teal)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{font-size:13px;padding:7px 11px;border-radius:30px;background:white;border:1px solid var(--line);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:8px 0 4px;color:var(--navy);font-size:18px}
+.type{font-size:11px;text-transform:uppercase;font-weight:700;color:var(--teal);letter-spacing:.6px}
+.start{border:2px solid var(--gold);background:#fffdf7}
+.card .meta{font-size:12px;color:var(--muted);margin:10px 0}
+.card a{display:inline-block;color:var(--teal);font-weight:700;text-decoration:none;margin-top:10px}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.notice{font-size:12px;background:#fff4d9;padding:10px 12px;border-radius:10px;color:#71551b;margin-top:16px}
+footer{max-width:1000px;margin:32px auto;padding:0 16px 28px;color:var(--muted);font-size:12px}
+@media(max-width:600px){header .wrap{display:block}nav{margin-top:10px}nav a{margin:0 10px 0 0}.hero{padding:18px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Kenya School Improvement Hub<small>Practical resources for stronger schools</small></div><nav><a href="#topics">Improvement areas</a><a href="#resources">Resources</a><a href="#about">How to use</a></nav></div></header>
+<main>
+<section class="hero">
+<div class="kicker">Find support for your report card</div>
+<h1>One improvement area.<br>Practical next steps.</h1>
+<p>Choose an area from your school report card to find a recommended starting resource and practical guides, worksheets and videos.</p>
+<div class="search"><input id="q" placeholder="Search resources, e.g. counting or reading" aria-label="Search resources"><button onclick="searchResources()">Search</button></div>
+<div class="pills"><span class="pill">Designed for mobile</span><span class="pill">Clear resource types</span><span class="pill">Short descriptions</span></div>
+</section>
+<section id="topics">
+<h2>Improvement areas</h2>
+<p>Use the same wording as your report card. Select a topic to see resources.</p>
+<div class="grid" style="margin-top:14px">
+<div class="card"><div class="topic"><h3>Reading and literacy</h3><span>↗</span></div><p>Support pupils to build reading fluency and understanding.</p><a href="#resources" onclick="filterTopic('Literacy')">View resources →</a></div>
+<div class="card"><div class="topic"><h3>Numeracy and maths</h3><span>↗</span></div><p>Help pupils practise number skills and mathematical thinking.</p><a href="#resources" onclick="filterTopic('Numeracy')">View resources →</a></div>
+<div class="card"><div class="topic"><h3>Assessing learning levels</h3><span>↗</span></div><p>Check what each child knows and plan the next learning step.</p><a href="#resources" onclick="filterTopic('Assessment')">View resources →</a></div>
+<div class="card"><div class="topic"><h3>School leadership</h3><span>↗</span></div><p>Practical tools for planning, supporting teachers and monitoring progress.</p><a href="#resources" onclick="filterTopic('Leadership')">View resources →</a></div>
+</div>
+</section>
+<section id="resources">
+<h2>Recommended resources</h2><p>Example content for demonstration only; final resources and labels to be agreed with GSF/IDinsight.</p>
+<div class="pills"><select id="topic" onchange="render()"><option value="">All improvement areas</option><option>Literacy</option><option>Numeracy</option><option>Assessment</option><option>Leadership</option></select><select id="kind" onchange="render()"><option value="">All resource types</option><option>Guide</option><option>Worksheet</option><option>Video</option><option>Tool</option></select></div>
+<div class="grid" id="cards"></div>
+<div class="notice">Prototype note: resource links are illustrative placeholders. In the live hub, links should go directly to the source resource, and existing Google Sites page URLs must remain unchanged.</div>
+</section>
+<section id="about"><h2>How to use the hub</h2><div class="card"><strong>1.</strong> Find the improvement area on your report card.<br><strong>2.</strong> Open the matching topic on the hub.<br><strong>3.</strong> Start with the recommended resource, then choose a guide, worksheet, video or tool that fits your school's needs.</div></section>
+</main>
+<footer>Demonstration concept prepared for the Kenya School Improvement Hub Phase 1 technical consultancy. Not the official GSF website and not connected to live resources.</footer>
+<script>
+const data=[
+{topic:'Numeracy',kind:'Guide',start:true,title:'Start here: strengthen number skills',desc:'A practical first step for planning short, regular numeracy practice.',tags:'counting arithmetic number skills',url:'#'},
+{topic:'Numeracy',kind:'Worksheet',title:'Number recognition and counting practice',desc:'Printable practice activities to help pupils build foundational number knowledge.',tags:'counting numbers worksheet',url:'#'},
+{topic:'Literacy',kind:'Guide',start:true,title:'Start here: support reading fluency',desc:'A simple guide to routines that help pupils practise reading regularly.',tags:'reading fluency literacy',url:'#'},
+{topic:'Literacy',kind:'Video',title:'Demonstration: guided reading routine',desc:'A short demonstration of a classroom reading activity.',tags:'reading classroom video',url:'#'},
+{topic:'Assessment',kind:'Tool',start:true,title:'Start here: check each child’s learning level',desc:'Use quick checks to identify what pupils can do and what to teach next.',tags:'assessment learning level formative',url:'#'},
+{topic:'Assessment',kind:'Worksheet',title:'Quick learning check template',desc:'An example record sheet for noting skills demonstrated and next steps.',tags:'assessment worksheet pupil',url:'#'},
+{topic:'Leadership',kind:'Tool',start:true,title:'Start here: school improvement action plan',desc:'Turn a priority area into actions, owners and a simple review schedule.',tags:'leadership school planning',url:'#'}
+];
+function render(items=data){const t=document.getElementById('topic').value,k=document.getElementById('kind').value;let arr=items.filter(x=>(!t||x.topic===t)&&(!k||x.kind===k));document.getElementById('cards').innerHTML=arr.map(x=>`<article class="card ${x.start?'start':''}"><div class="type">${x.start?'★ Start here · ':''}${x.kind} · ${x.topic}</div><h3>${x.title}</h3><p>${x.desc}</p><div class="meta">Tags: ${x.tags}</div><a href="${x.url}" onclick="event.preventDefault();alert('Demo link only. Live resource URL to be supplied and verified.');">Open resource →</a></article>`).join('')||'<p>No matching resources. Try another filter.</p>'}
+function filterTopic(t){document.getElementById('topic').value=t;render()}
+function searchResources(){let q=document.getElementById('q').value.toLowerCase();render(data.filter(x=>(x.title+' '+x.desc+' '+x.tags+' '+x.topic).toLowerCase().includes(q)))}
+render();
+</script>
+</body></html>
